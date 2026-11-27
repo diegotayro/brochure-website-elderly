@@ -22,3 +22,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# capturas temporales de Playwright MCP
+.playwright-mcp/
