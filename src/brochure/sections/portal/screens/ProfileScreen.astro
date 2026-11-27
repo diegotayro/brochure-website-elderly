@@ -1,0 +1,100 @@
+---
+const DETAILS = [
+	{ label: 'Habitación', value: 'Jazmín' },
+	{ label: 'Ingreso', value: 'jul 2024' },
+	{ label: 'Médico', value: 'Dr. Salas' },
+];
+---
+
+<div class="identity">
+	<span class="avatar big">R</span>
+	<span>
+		<b class="title">Rosa Gutiérrez</b>
+		<span class="muted">84 años · Hab. Jazmín</span>
+	</span>
+</div>
+
+<div class="alert">
+	<b>⚠ Alergias y notas</b>
+	Lactosa. Toma su pastilla de presión en la cena.
+</div>
+
+<dl>
+	{DETAILS.map(({ label, value }) => (
+		<div>
+			<dt>{label}</dt>
+			<dd>{value}</dd>
+		</div>
+	))}
+</dl>
+
+<span class="label">Familiares vinculados</span>
+<div class="relative">
+	<span class="avatar">C</span>
+	<span>
+		<b>Carmen Ríos</b>
+		<span class="muted">Hija</span>
+	</span>
+</div>
+
+<span class="app-button">☀ Ver resumen del día</span>
+
+<style>
+	.identity,
+	.relative {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+	}
+
+	.identity > span:last-child,
+	.relative > span:last-child {
+		display: grid;
+		line-height: 1.25;
+	}
+
+	.alert {
+		padding: 8px 10px;
+		border-radius: 12px;
+		background: #f7e1e1;
+		color: #7a2e2e;
+		font-size: 10px;
+		line-height: 1.4;
+	}
+
+	.alert b {
+		display: block;
+		font-size: 11px;
+	}
+
+	dl {
+		margin: 0;
+		border: 1px solid var(--line);
+		border-radius: 12px;
+		background: #fff;
+		font-size: 10px;
+	}
+
+	dl div {
+		display: flex;
+		justify-content: space-between;
+		padding: 6px 10px;
+	}
+
+	dl div + div {
+		border-top: 1px solid var(--line);
+	}
+
+	dt {
+		color: #7a6a8c;
+	}
+
+	dd {
+		margin: 0;
+		font-weight: 700;
+	}
+
+	.relative {
+		font-size: 11px;
+	}
+</style>

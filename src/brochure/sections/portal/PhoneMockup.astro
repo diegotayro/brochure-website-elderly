@@ -1,0 +1,155 @@
+---
+import FeedScreen from './screens/FeedScreen.astro';
+import PostScreen from './screens/PostScreen.astro';
+import ProfileScreen from './screens/ProfileScreen.astro';
+import SummaryScreen from './screens/SummaryScreen.astro';
+
+// Mismo orden que portal.benefits: cada beneficio muestra su pantalla
+const SCREENS = [SummaryScreen, FeedScreen, PostScreen, ProfileScreen];
+---
+
+<!-- Mock fijo de la app: no forma parte del contenido configurable -->
+<div class="phone rv" style="--d:.2s" role="img" aria-label="Vista previa de la app ElderlyDayCare">
+	<div class="screen">
+		{SCREENS.map((Screen, index) => (
+			<div class:list={['pane', { on: index === 0 }]}>
+				<Screen />
+			</div>
+		))}
+		<div class="dots">
+			{SCREENS.map((_, index) => <i class:list={{ on: index === 0 }}></i>)}
+		</div>
+	</div>
+</div>
+
+<style>
+	.phone {
+		justify-self: center;
+		width: 250px;
+		height: 500px;
+		border-radius: 38px;
+		background: #170a24;
+		padding: 10px;
+		box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+	}
+
+	:global(.js) .phone:not(:global(.in)) {
+		transform: translateY(70px);
+	}
+
+	.screen {
+		position: relative;
+		height: 100%;
+		border-radius: 28px;
+		background: var(--c);
+		color: var(--ink);
+		overflow: hidden;
+	}
+
+	.pane {
+		position: absolute;
+		inset: 0;
+		padding: 20px 12px 30px;
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+		opacity: 0;
+		transition: opacity 0.5s;
+	}
+
+	.pane.on {
+		opacity: 1;
+	}
+
+	/* Piezas comunes a todas las pantallas de la app */
+	.screen :global(.kicker) {
+		font-size: 9px;
+		font-weight: 800;
+		color: var(--gt);
+	}
+
+	.screen :global(.title) {
+		font-family: 'Playfair Display', serif;
+		font-size: 17px;
+		line-height: 1.2;
+		color: var(--h);
+	}
+
+	.screen :global(.muted) {
+		font-size: 9.5px;
+		color: #7a6a8c;
+	}
+
+	.screen :global(.label) {
+		font-size: 9px;
+		font-weight: 800;
+		color: var(--mut);
+	}
+
+	.screen :global(.avatar) {
+		flex: none;
+		display: grid;
+		place-items: center;
+		width: 24px;
+		height: 24px;
+		border-radius: 50%;
+		background: #f3e3b8;
+		color: var(--gt);
+		font-size: 11px;
+		font-weight: 800;
+	}
+
+	.screen :global(.avatar.big) {
+		width: 42px;
+		height: 42px;
+		font-size: 18px;
+	}
+
+	.screen :global(.badge) {
+		flex: none;
+		padding: 2px 6px;
+		border-radius: 10px;
+		background: #f6ead0;
+		color: var(--gt);
+		font-size: 8px;
+		font-weight: 800;
+	}
+
+	/* Botón al pie de la pantalla */
+	.screen :global(.app-button) {
+		margin-top: auto;
+		margin-bottom: 10px;
+		padding: 9px;
+		border-radius: 12px;
+		background: var(--p);
+		color: #fff;
+		text-align: center;
+		font-size: 11px;
+		font-weight: 700;
+	}
+
+	.dots {
+		position: absolute;
+		bottom: 12px;
+		left: 0;
+		right: 0;
+		display: flex;
+		justify-content: center;
+		gap: 6px;
+	}
+
+	.dots i {
+		width: 7px;
+		height: 7px;
+		border-radius: 4px;
+		background: #d9cbe6;
+		transition:
+			width 0.3s,
+			background 0.3s;
+	}
+
+	.dots i.on {
+		width: 18px;
+		background: var(--p);
+	}
+</style>

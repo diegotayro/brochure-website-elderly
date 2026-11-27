@@ -1,0 +1,82 @@
+---
+import PostCard from './PostCard.astro';
+---
+
+<span class="back">‹ Volver al feed</span>
+<PostCard
+	title="¡Caminó sin su andador!"
+	meta="10:30 a. m. · Cuidadora Ana"
+	badge="Logro"
+	text="Un gran paso, estaba feliz de contarlo."
+	likes={3}
+	comments={1}
+	detailed
+/>
+
+<span class="label">Comentarios · 1</span>
+<div class="comment">
+	<span class="avatar">C</span>
+	<p><b>Carmen</b>¡Qué orgullo, mamá! Te visito el sábado.</p>
+</div>
+
+<div class="composer">
+	<span>Escribe un comentario…</span>
+	<i aria-hidden="true">➤</i>
+</div>
+
+<style>
+	.back {
+		font-size: 10px;
+		font-weight: 700;
+		color: var(--mut);
+	}
+
+	.comment {
+		display: flex;
+		gap: 6px;
+		align-items: flex-start;
+	}
+
+	.comment p {
+		padding: 7px 9px;
+		border-radius: 4px 12px 12px 12px;
+		background: var(--l2);
+		font-size: 10px;
+		line-height: 1.4;
+	}
+
+	.comment b {
+		display: block;
+		color: var(--p);
+	}
+
+	.composer {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		margin-top: auto;
+		margin-bottom: 18px;
+		padding: 4px 4px 4px 10px;
+		border: 1px solid var(--line);
+		border-radius: 20px;
+		background: #fff;
+		font-size: 10px;
+		color: #8a7a9c;
+	}
+
+	.composer span {
+		flex: 1;
+	}
+
+	.composer i {
+		display: grid;
+		place-items: center;
+		width: 24px;
+		height: 24px;
+		border-radius: 50%;
+		background: var(--g);
+		color: #fff;
+		font-style: normal;
+		font-size: 10px;
+	}
+</style>

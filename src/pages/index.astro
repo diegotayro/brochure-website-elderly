@@ -1,11 +1,36 @@
 ---
-import Welcome from '../components/Welcome.astro';
+import ScrollProgress from '../brochure/floating/ScrollProgress.astro';
+import WhatsAppButton from '../brochure/floating/WhatsAppButton.astro';
+import About from '../brochure/sections/about/About.astro';
+import Contact from '../brochure/sections/contact/Contact.astro';
+import DailyLife from '../brochure/sections/daily-life/DailyLife.astro';
+import Faq from '../brochure/sections/faq/Faq.astro';
+import FinalCta from '../brochure/sections/final-cta/FinalCta.astro';
+import Footer from '../brochure/sections/footer/Footer.astro';
+import Header from '../brochure/sections/header/Header.astro';
+import Hero from '../brochure/sections/hero/Hero.astro';
+import Portal from '../brochure/sections/portal/Portal.astro';
+import Services from '../brochure/sections/services/Services.astro';
+import Stats from '../brochure/sections/stats/Stats.astro';
+import Testimonials from '../brochure/sections/testimonials/Testimonials.astro';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
 ---
 
 <Layout>
-	<Welcome />
+	<ScrollProgress />
+	<Header />
+	<main>
+		<Hero />
+		<Stats />
+		<About />
+		<Services />
+		<DailyLife />
+		<Portal />
+		<Testimonials />
+		<Faq />
+		<FinalCta />
+		<Contact />
+	</main>
+	<Footer />
+	<WhatsAppButton />
 </Layout>

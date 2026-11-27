@@ -1,0 +1,216 @@
+---
+import SectionHeading from '../../shared/SectionHeading.astro';
+import { siteConfig } from '../../site.config';
+
+const { faq } = siteConfig;
+const ITEM_STAGGER_S = 0.06;
+---
+
+<section class="w band faq">
+	<div class="layout">
+		<div class="head rv">
+			<SectionHeading title={faq.title} intro={faq.intro} />
+		</div>
+		<div>
+			<div class="list">
+				{faq.items.map(({ question, answer }, index) => (
+					<div class:list={['item', 'rv', { open: index === 0 }]} style={`--d:${index * ITEM_STAGGER_S}s`}>
+						<h3>
+							<button
+								type="button"
+								id={`faq-question-${index}`}
+								aria-expanded={index === 0 ? 'true' : 'false'}
+								aria-controls={`faq-answer-${index}`}
+							>
+								{question}<span class="icon" aria-hidden="true"></span>
+							</button>
+						</h3>
+						<div class="answer" id={`faq-answer-${index}`} role="region" aria-labelledby={`faq-question-${index}`}>
+							<div><p>{answer}</p></div>
+						</div>
+					</div>
+				))}
+			</div>
+			<p class="note">{faq.note}</p>
+		</div>
+	</div>
+</section>
+
+<style>
+	.faq {
+		padding-top: 40px;
+	}
+
+	.layout {
+		display: grid;
+		gap: 24px;
+	}
+
+	.head {
+		--intro-gap: 12px;
+	}
+
+	/* En mobile la lista va de borde a borde para ganar ancho de texto */
+	.list {
+		margin-inline: -20px;
+		border-bottom: 1px solid var(--line);
+	}
+
+	.item {
+		border-top: 1px solid var(--line);
+	}
+
+	/* Combina la transición del reveal (.rv) con la del estado abierto; :global(.js) gana en especificidad */
+	:global(.js) .item {
+		transition:
+			background-color 0.3s,
+			box-shadow 0.3s,
+			opacity 0.7s ease var(--d, 0s),
+			transform 0.7s ease var(--d, 0s);
+	}
+
+	.item.open {
+		background: var(--l);
+		box-shadow: inset 4px 0 0 var(--g);
+	}
+
+	h3 {
+		font-size: inherit;
+	}
+
+	button {
+		width: 100%;
+		min-height: 64px;
+		padding: 18px 20px;
+		border: 0;
+		background: none;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 16px;
+		text-align: left;
+		font-family: inherit;
+		font-size: 17px;
+		font-weight: 700;
+		line-height: 1.4;
+		color: var(--ink);
+		cursor: pointer;
+		transition: color 0.3s;
+	}
+
+	.item.open button {
+		color: var(--p);
+	}
+
+	/* "+" dibujado con CSS: gira hasta formar "×" al abrir */
+	.icon {
+		position: relative;
+		flex: none;
+		width: 28px;
+		height: 28px;
+		border: 2px solid var(--p);
+		border-radius: 50%;
+		transition:
+			background-color 0.3s,
+			transform 0.3s;
+	}
+
+	.icon::before,
+	.icon::after {
+		content: '';
+		position: absolute;
+		inset: 50% auto auto 50%;
+		width: 12px;
+		height: 2px;
+		background: var(--p);
+		translate: -50% -50%;
+		transition: background-color 0.3s;
+	}
+
+	.icon::after {
+		rotate: 90deg;
+	}
+
+	.item.open .icon {
+		background: var(--p);
+		transform: rotate(45deg);
+	}
+
+	.item.open .icon::before,
+	.item.open .icon::after {
+		background: #fff;
+	}
+
+	.answer {
+		display: grid;
+		grid-template-rows: 1fr;
+		transition:
+			grid-template-rows 0.35s ease,
+			visibility 0.35s;
+	}
+
+	/* Sin JS todas las respuestas quedan visibles */
+	:global(.js) .item:not(.open) .answer {
+		grid-template-rows: 0fr;
+		visibility: hidden;
+	}
+
+	.answer > div {
+		overflow: hidden;
+	}
+
+	.answer p {
+		max-width: 62ch;
+		padding: 0 64px 20px 20px;
+		font-size: 16px;
+		color: var(--mut);
+	}
+
+	@media (min-width: 900px) {
+		.layout {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+			gap: 64px;
+			align-items: start;
+		}
+
+		.head {
+			position: sticky;
+			top: 110px;
+		}
+
+		.list {
+			margin-inline: 0;
+		}
+
+		button {
+			font-size: 18px;
+			padding: 22px 24px;
+		}
+
+		.icon {
+			width: 32px;
+			height: 32px;
+		}
+
+		.answer p {
+			padding: 0 72px 24px 24px;
+		}
+	}
+</style>
+
+<script>
+	const items = [...document.querySelectorAll('.faq .item')];
+
+	const setOpen = (item: Element, open: boolean) => {
+		item.classList.toggle('open', open);
+		item.querySelector('button')!.setAttribute('aria-expanded', String(open));
+	};
+
+	items.forEach((item) =>
+		item.querySelector('button')!.addEventListener('click', () => {
+			const shouldOpen = !item.classList.contains('open');
+			items.forEach((other) => setOpen(other, false));
+			setOpen(item, shouldOpen);
+		}),
+	);
+</script>

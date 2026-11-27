@@ -1,0 +1,61 @@
+---
+import Button from '../../shared/Button.astro';
+import { whatsappUrl } from '../../shared/links';
+import { siteConfig } from '../../site.config';
+
+const { finalCta, contact } = siteConfig;
+---
+
+<section class="w final-cta">
+	<div class="banner rv">
+		<h2>{finalCta.title}</h2>
+		<p>{finalCta.text}</p>
+		<Button href={whatsappUrl(contact.whatsapp)} variant="gold" shine>{finalCta.cta}</Button>
+	</div>
+</section>
+
+<style>
+	.final-cta {
+		padding-bottom: 56px;
+	}
+
+	.banner {
+		position: relative;
+		isolation: isolate;
+		overflow: hidden;
+		border-radius: 26px;
+		background: var(--p);
+		color: #fff;
+		padding: 36px 24px;
+		text-align: center;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 12px;
+	}
+
+	.banner::before {
+		content: '';
+		position: absolute;
+		inset: 0 auto 0 0;
+		z-index: -1;
+		width: 200%;
+		background: linear-gradient(90deg, var(--p), var(--pd), var(--p));
+		animation: drift 12s ease-in-out infinite alternate;
+	}
+
+	@keyframes drift {
+		to {
+			transform: translateX(-50%);
+		}
+	}
+
+	h2 {
+		color: #fff;
+	}
+
+	p {
+		color: #ede4f5;
+		max-width: 460px;
+	}
+</style>

@@ -1,0 +1,105 @@
+---
+import { siteConfig } from '../../site.config';
+
+const { stats } = siteConfig;
+---
+
+<section class="w stats">
+	<div class="grid">
+		{stats.items.map(({ value, label }, index) => (
+			<div class="stat rv" style={`--d:${index * 0.1}s`}>
+				<b data-count={typeof value === 'number' ? value : undefined} aria-hidden="true">{value}</b>
+				<span class="sr-only">{value}</span>
+				<span>{label}</span>
+			</div>
+		))}
+	</div>
+	<p class="note">{stats.note}</p>
+</section>
+
+<style>
+	.stats {
+		padding-block: 36px 16px;
+	}
+
+	.grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 12px;
+	}
+
+	.stat {
+		background: #fff;
+		border: 1px solid #e7dcef;
+		border-radius: 16px;
+		padding: 18px 16px;
+	}
+
+	.stat b {
+		display: block;
+		font-family: 'Playfair Display', serif;
+		font-size: clamp(30px, 5vw, 36px);
+		color: var(--p);
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+	}
+
+	.stat span {
+		display: block;
+		font-size: 14px;
+		color: #5e5070;
+		line-height: 1.35;
+	}
+
+	@media (min-width: 900px) {
+		.grid {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+	}
+</style>
+
+<script>
+	import { prefersReducedMotion } from '../../shared/motion';
+
+	const DURATION_MS = 1400;
+	const easeOutCubic = (progress: number) => 1 - (1 - progress) ** 3;
+
+	const frames = new Map<Element, number>();
+
+	const stopCount = (element: Element) => cancelAnimationFrame(frames.get(element) ?? 0);
+
+	const countUp = (element: HTMLElement) => {
+		const target = Number(element.dataset.count);
+		const start = performance.now();
+		const tick = (now: number) => {
+			const progress = Math.min(1, Math.max(0, (now - start) / DURATION_MS));
+			element.textContent = String(Math.round(target * easeOutCubic(progress)));
+			if (progress < 1) frames.set(element, requestAnimationFrame(tick));
+		};
+		stopCount(element);
+		element.textContent = '0';
+		frames.set(element, requestAnimationFrame(tick));
+	};
+
+	const resetCount = (element: HTMLElement) => {
+		stopCount(element);
+		element.textContent = '0';
+	};
+
+	// Cuenta al entrar y vuelve a 0 solo cuando la cifra sale por completo de pantalla
+	const enterObserver = new IntersectionObserver(
+		(entries) => entries.forEach((entry) => entry.isIntersecting && countUp(entry.target as HTMLElement)),
+		{ threshold: 0.6 },
+	);
+
+	const exitObserver = new IntersectionObserver((entries) =>
+		entries.forEach((entry) => !entry.isIntersecting && resetCount(entry.target as HTMLElement)),
+	);
+
+	if (!prefersReducedMotion()) {
+		document.querySelectorAll('[data-count]').forEach((element) => {
+			enterObserver.observe(element);
+			exitObserver.observe(element);
+		});
+	}
+</script>

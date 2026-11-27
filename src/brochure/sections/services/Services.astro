@@ -1,0 +1,141 @@
+---
+import SectionHeading from '../../shared/SectionHeading.astro';
+import { siteConfig } from '../../site.config';
+import ServiceIcon from './ServiceIcon.astro';
+
+const { services, ui } = siteConfig;
+const COLUMNS = 3;
+---
+
+<section class="services band" id="servicios">
+	<div class="w">
+		<SectionHeading eyebrow={services.eyebrow} title={services.title} />
+		<p class="hint">{ui.swipeHint}</p>
+		<div class="track" data-reveal-group tabindex="0" role="region" aria-label={services.eyebrow}>
+			{services.items.map(({ icon, title, text }, index) => (
+				<article class="card rv" style={`--d:${(index % COLUMNS) * 0.08}s`}>
+					<ServiceIcon name={icon} />
+					<h3>{title}</h3>
+					<p>{text}</p>
+				</article>
+			))}
+		</div>
+		<div class="arrows">
+			<button type="button" data-step="-1" aria-label={ui.previousService}>←</button>
+			<button type="button" data-step="1" aria-label={ui.nextService}>→</button>
+		</div>
+	</div>
+</section>
+
+<style>
+	.services {
+		background: var(--l);
+	}
+
+	.hint {
+		margin-top: 6px;
+		font-size: 14px;
+		color: #5e5070;
+	}
+
+	.track {
+		display: flex;
+		gap: 14px;
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+		padding: 6px 2px 12px;
+		margin-top: 20px;
+		scrollbar-width: none;
+	}
+
+	.track::-webkit-scrollbar {
+		display: none;
+	}
+
+	.card {
+		flex: 0 0 80%;
+		scroll-snap-align: start;
+		background: #fff;
+		border-radius: 18px;
+		padding: 22px 20px;
+		border: 1px solid var(--line);
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		transition:
+			transform 0.25s,
+			box-shadow 0.25s;
+	}
+
+	.card:hover {
+		transform: translateY(-6px);
+		box-shadow: 0 16px 30px rgba(62, 26, 94, 0.12);
+	}
+
+	.card p {
+		font-size: 15px;
+		color: var(--mut);
+	}
+
+	/* El ícono se dibuja cuando su tarjeta (o él mismo) entra en pantalla */
+	.card.in :global(.draw *) {
+		stroke-dashoffset: 0;
+	}
+
+	.arrows {
+		display: flex;
+		gap: 10px;
+		margin-top: 10px;
+	}
+
+	.arrows button {
+		width: 44px;
+		height: 44px;
+		border-radius: 50%;
+		border: 1px solid var(--line);
+		background: #fff;
+		color: var(--p);
+		font-size: 20px;
+		cursor: pointer;
+	}
+
+	@media (min-width: 900px) {
+		.track {
+			display: grid;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			overflow: visible;
+		}
+
+		.card {
+			flex: none;
+		}
+
+		.arrows,
+		.hint {
+			display: none;
+		}
+	}
+</style>
+
+<script>
+	import { scrollBehavior } from '../../shared/motion';
+
+	const section = document.querySelector<HTMLElement>('#servicios')!;
+	const track = section.querySelector<HTMLElement>('.track')!;
+	const GAP_PX = 14;
+
+	const step = (direction: number) => {
+		const cardWidth = track.querySelector<HTMLElement>('.card')!.offsetWidth;
+		track.scrollBy({ left: direction * (cardWidth + GAP_PX), behavior: scrollBehavior() });
+	};
+
+	section.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((button) =>
+		button.addEventListener('click', () => step(Number(button.dataset.step))),
+	);
+
+	track.addEventListener('keydown', (event) => {
+		if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+		event.preventDefault();
+		step(event.key === 'ArrowRight' ? 1 : -1);
+	});
+</script>

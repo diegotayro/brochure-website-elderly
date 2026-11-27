@@ -1,0 +1,146 @@
+---
+import { externalLinkAttrs } from '../../shared/links';
+import { siteConfig } from '../../site.config';
+
+const { brand, nav, portalUrl, footer, ui } = siteConfig;
+const sectionLinks = nav.filter(({ sectionId }) => sectionId !== 'inicio');
+const year = new Date().getFullYear();
+---
+
+<footer>
+	<div class="w cols">
+		<div class="rv">
+			<small>{brand.kicker}</small>
+			<div class="name">{brand.name}</div>
+			<p>{brand.description}</p>
+		</div>
+		<div class="rv" style="--d:.1s">
+			<h3>{footer.navTitle}</h3>
+			<nav aria-label={footer.navTitle}>
+				{sectionLinks.map(({ label, sectionId }) => <a href={`#${sectionId}`}>{label}</a>)}
+			</nav>
+		</div>
+		<div class="rv" style="--d:.2s">
+			<h3>{footer.familiesTitle}</h3>
+			<nav aria-label={footer.familiesTitle}>
+				<a class="gold" href={portalUrl} {...externalLinkAttrs}>{ui.portalLink}</a>
+				{footer.legalLinks.map(({ label, href }) => <a href={href}>{label}</a>)}
+			</nav>
+		</div>
+	</div>
+	<div class="w bottom">
+		<span>© {year} {brand.kicker} {brand.name}</span>
+		<p class="signature">
+			<span class="mark" aria-hidden="true">E</span>
+			<span>{footer.credit} <b>{footer.creditBrand}</b></span>
+			<a href={portalUrl} {...externalLinkAttrs}>{footer.creditCta}</a>
+		</p>
+	</div>
+</footer>
+
+<style>
+	footer {
+		background: var(--pd);
+		color: #ede4f5;
+		font-size: 15px;
+	}
+
+	.cols {
+		display: grid;
+		gap: 22px;
+		padding-block: 40px 28px;
+	}
+
+	small {
+		font-size: 12px;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		color: var(--gl);
+		font-weight: 800;
+	}
+
+	.name {
+		font-family: 'Playfair Display', serif;
+		font-size: 24px;
+		color: #fff;
+	}
+
+	p {
+		color: #cfc0de;
+		max-width: 360px;
+		margin-top: 6px;
+	}
+
+	h3 {
+		font-size: 15px;
+		color: #fff;
+		margin-bottom: 8px;
+	}
+
+	nav {
+		display: grid;
+	}
+
+	/* Alto mínimo de 44px para que sea fácil tocar cada link */
+	a {
+		display: flex;
+		align-items: center;
+		min-height: 44px;
+		width: fit-content;
+		color: #ede4f5;
+	}
+
+	a.gold {
+		color: var(--gl);
+	}
+
+	.bottom {
+		display: grid;
+		gap: 10px;
+		border-top: 1px solid rgba(224, 189, 107, 0.35);
+		/* Espacio inferior para que el botón flotante de WhatsApp no tape la firma */
+		padding-block: 16px 96px;
+		font-size: 13px;
+		color: #bfafd0;
+	}
+
+	.signature {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		column-gap: 10px;
+		color: #ede4f5;
+	}
+
+	.signature b {
+		color: #fff;
+	}
+
+	.mark {
+		display: grid;
+		place-items: center;
+		width: 24px;
+		height: 24px;
+		border-radius: 7px;
+		background: var(--g);
+		color: var(--pd);
+		font-size: 13px;
+		font-weight: 800;
+	}
+
+	.signature a {
+		color: var(--gl);
+		font-weight: 700;
+	}
+
+	@media (min-width: 900px) {
+		.cols {
+			grid-template-columns: 2fr 1fr 1fr;
+		}
+
+		.bottom {
+			grid-template-columns: 1fr auto;
+			align-items: center;
+		}
+	}
+</style>

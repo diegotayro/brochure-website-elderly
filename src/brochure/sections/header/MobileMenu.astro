@@ -1,0 +1,115 @@
+---
+import { externalLinkAttrs } from '../../shared/links';
+import { siteConfig } from '../../site.config';
+
+const { nav, portalUrl, ui } = siteConfig;
+---
+
+<nav
+	class="menu"
+	id="mobile-menu"
+	aria-label={ui.mobileNav}
+	data-open-label={ui.openMenu}
+	data-close-label={ui.closeMenu}
+>
+	{nav.map(({ label, sectionId }, index) => (
+		<a href={`#${sectionId}`} style={`--i:${index}`}>{label}</a>
+	))}
+	<a class="portal-link" href={portalUrl} style={`--i:${nav.length}`} {...externalLinkAttrs}>{ui.portalLink}</a>
+</nav>
+
+<style>
+	.menu {
+		position: fixed;
+		inset: 0;
+		z-index: 65;
+		overflow-y: auto;
+		background: var(--pd);
+		padding: 96px 28px 32px;
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		visibility: hidden;
+		opacity: 0;
+		transition:
+			opacity 0.3s,
+			visibility 0.3s;
+	}
+
+	:global(body.open) .menu {
+		visibility: visible;
+		opacity: 1;
+	}
+
+	.menu a {
+		color: #fff;
+		text-decoration: none;
+		font-family: 'Playfair Display', serif;
+		font-size: 28px;
+		padding: 10px 0;
+		opacity: 0;
+		transform: translateX(-20px);
+		transition:
+			opacity 0.4s,
+			transform 0.4s;
+		transition-delay: calc(var(--i) * 60ms + 100ms);
+	}
+
+	:global(body.open) .menu a {
+		opacity: 1;
+		transform: none;
+	}
+
+	.menu a.portal-link {
+		margin-top: 24px;
+		flex-shrink: 0;
+		font-family: inherit;
+		font-size: 17px;
+		font-weight: 800;
+		color: var(--gl);
+		border: 2px solid var(--gl);
+		border-radius: 999px;
+		min-height: 52px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.menu a {
+			transform: none;
+		}
+	}
+
+	@media (min-width: 900px) {
+		.menu {
+			display: none;
+		}
+	}
+</style>
+
+<script>
+	const menu = document.querySelector<HTMLElement>('#mobile-menu')!;
+	const burger = document.querySelector<HTMLButtonElement>('[aria-controls="mobile-menu"]')!;
+	const isOpen = () => document.body.classList.contains('open');
+
+	const setOpen = (open: boolean) => {
+		document.body.classList.toggle('open', open);
+		document.body.style.overflow = open ? 'hidden' : '';
+		burger.setAttribute('aria-expanded', String(open));
+		burger.setAttribute('aria-label', (open ? menu.dataset.closeLabel : menu.dataset.openLabel)!);
+		// Evita que el teclado llegue al contenido tapado por el menú
+		document.querySelectorAll<HTMLElement>('main, footer').forEach((element) => (element.inert = open));
+	};
+
+	burger.addEventListener('click', () => setOpen(!isOpen()));
+	menu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setOpen(false)));
+
+	window.addEventListener('keydown', (event) => {
+		if (event.key !== 'Escape' || !isOpen()) return;
+		setOpen(false);
+		burger.focus();
+	});
+
+	window.matchMedia('(min-width: 900px)').addEventListener('change', () => setOpen(false));
+</script>

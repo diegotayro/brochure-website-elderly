@@ -1,0 +1,103 @@
+---
+import SectionHeading from '../../shared/SectionHeading.astro';
+import { siteConfig } from '../../site.config';
+
+const { dailyLife } = siteConfig;
+---
+
+<section class="w band" id="vida">
+	<SectionHeading eyebrow={dailyLife.eyebrow} title={dailyLife.title} intro={dailyLife.subtitle} />
+	<div class="timeline">
+		{dailyLife.items.map(({ time, title, text }, index) => (
+			<div class="it" style={`--d:${(index % 2) * 0.12}s`}>
+				<time>{time}</time>
+				<h3>{title}</h3>
+				<p>{text}</p>
+			</div>
+		))}
+	</div>
+</section>
+
+<style>
+	.timeline {
+		display: grid;
+		gap: 18px;
+		margin-top: 26px;
+	}
+
+	.it {
+		position: relative;
+		padding: 0 0 4px 26px;
+	}
+
+	.it::before {
+		content: '';
+		position: absolute;
+		left: 0;
+		top: 4px;
+		bottom: -18px;
+		width: 2px;
+		background: var(--p);
+		transform: scaleY(0);
+		transform-origin: top;
+		transition: transform 0.8s ease;
+		transition-delay: var(--d, 0s);
+	}
+
+	.it:global(.in)::before {
+		transform: scaleY(1);
+	}
+
+	.it:last-child::before {
+		bottom: 4px;
+	}
+
+	.it::after {
+		content: '';
+		position: absolute;
+		left: -7px;
+		top: 3px;
+		width: 16px;
+		height: 16px;
+		border-radius: 50%;
+		background: var(--c);
+		border: 3px solid var(--p);
+		transform: scale(0);
+		transition: transform 0.4s cubic-bezier(0.3, 1.6, 0.6, 1);
+		transition-delay: var(--d, 0s);
+	}
+
+	.it:global(.in)::after {
+		transform: scale(1);
+	}
+
+	time {
+		font-weight: 800;
+		color: var(--gt);
+		font-size: 14px;
+		white-space: nowrap;
+	}
+
+	.it p {
+		font-size: 15px;
+		color: var(--mut);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.it::before,
+		.it::after {
+			transform: none !important;
+		}
+	}
+
+	@media (min-width: 900px) {
+		.timeline {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			column-gap: 48px;
+		}
+
+		.it:nth-last-child(-n + 2)::before {
+			bottom: 4px;
+		}
+	}
+</style>

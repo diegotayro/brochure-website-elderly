@@ -1,0 +1,140 @@
+---
+import { whatsappUrl } from '../shared/links';
+import { siteConfig } from '../site.config';
+
+const { contact, ui } = siteConfig;
+---
+
+<div class="wa">
+	<div class="bubble">
+		{ui.whatsappBubble}
+		<button type="button" aria-label={ui.closeBubble}>×</button>
+	</div>
+	<a href={whatsappUrl(contact.whatsapp)} aria-label={ui.whatsappLink}>
+		<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+			<path d="M20 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20l1.2-3.7A8.5 8.5 0 1 1 20 11.5z"></path>
+			<path d="M9 9c0 3 2.5 6 6 6l1-1.5-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2z"></path>
+		</svg>
+	</a>
+</div>
+
+<style>
+	.wa {
+		position: fixed;
+		right: 18px;
+		bottom: 18px;
+		z-index: 40;
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		visibility: hidden;
+		opacity: 0;
+		transform: translateY(20px) scale(0.9);
+		transition:
+			opacity 0.4s,
+			transform 0.4s,
+			visibility 0.4s;
+	}
+
+	.wa.show {
+		visibility: visible;
+		opacity: 1;
+		transform: none;
+	}
+
+	a {
+		position: relative;
+		width: 60px;
+		height: 60px;
+		border-radius: 50%;
+		background: #1fa855;
+		display: grid;
+		place-items: center;
+		box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+	}
+
+	a::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		border-radius: 50%;
+		background: #25d366;
+		z-index: -1;
+		animation: pulse 2.4s ease-out infinite;
+	}
+
+	@keyframes pulse {
+		from {
+			transform: scale(1);
+			opacity: 0.55;
+		}
+		to {
+			transform: scale(1.9);
+			opacity: 0;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		a::before {
+			display: none;
+		}
+	}
+
+	.bubble {
+		background: #fff;
+		color: var(--ink);
+		border-radius: 14px;
+		padding: 10px 12px;
+		font-size: 14px;
+		font-weight: 700;
+		box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		visibility: hidden;
+		opacity: 0;
+		transform: translateX(10px);
+		transition:
+			opacity 0.4s,
+			transform 0.4s;
+	}
+
+	.bubble.show {
+		visibility: inherit;
+		opacity: 1;
+		transform: none;
+	}
+
+	button {
+		border: 0;
+		background: none;
+		font-size: 18px;
+		color: #6e5c80;
+		cursor: pointer;
+		width: 44px;
+		height: 44px;
+		margin: -10px -12px -10px 0;
+	}
+</style>
+
+<script>
+	const BUBBLE_DELAY_MS = 8000;
+	const HERO_VISIBLE_RATIO = 0.6;
+
+	const widget = document.querySelector<HTMLElement>('.wa')!;
+	const bubble = widget.querySelector<HTMLElement>('.bubble')!;
+	const hero = document.querySelector<HTMLElement>('#inicio')!;
+
+	const updateVisibility = () =>
+		widget.classList.toggle('show', window.scrollY > hero.offsetHeight * HERO_VISIBLE_RATIO);
+
+	window.addEventListener('scroll', updateVisibility, { passive: true });
+	updateVisibility();
+
+	const bubbleTimer = setTimeout(() => bubble.classList.add('show'), BUBBLE_DELAY_MS);
+
+	bubble.querySelector('button')!.addEventListener('click', () => {
+		clearTimeout(bubbleTimer);
+		bubble.classList.remove('show');
+	});
+</script>

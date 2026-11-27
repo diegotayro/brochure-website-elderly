@@ -1,0 +1,241 @@
+---
+import { externalLinkAttrs } from '../../shared/links';
+import { siteConfig } from '../../site.config';
+import MobileMenu from './MobileMenu.astro';
+
+const { brand, nav, portalUrl, ui } = siteConfig;
+---
+
+<header class="hd">
+	<div class="w bar">
+		<a class="logo" href="#inicio">
+			<svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true">
+				<circle cx="19" cy="19" r="18" fill="#5B2A86"></circle>
+				<path d="M10 26V17q9-8 18 0v9z" fill="none" stroke="#E0BD6B" stroke-width="2.2" stroke-linejoin="round"></path>
+				<path d="M19 10v5M16.5 12.5h5" stroke="#E0BD6B" stroke-width="2" stroke-linecap="round"></path>
+			</svg>
+			<span><small>{brand.kicker}</small><b>{brand.name}</b></span>
+		</a>
+		<nav class="links" aria-label={ui.mainNav}>
+			{nav.map(({ label, sectionId }, index) => (
+				<a class:list={['spy', { on: index === 0 }]} href={`#${sectionId}`}>{label}</a>
+			))}
+			<a class="portal-btn" href={portalUrl} {...externalLinkAttrs}>
+				<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+					<rect x="5" y="11" width="14" height="10" rx="2"></rect>
+					<path d="M8 11V8a4 4 0 0 1 8 0v3"></path>
+				</svg>
+				{ui.portalLink}
+			</a>
+			<span class="indicator"></span>
+		</nav>
+		<button class="burger" type="button" aria-label={ui.openMenu} aria-expanded="false" aria-controls="mobile-menu">
+			<span></span><span></span><span></span>
+		</button>
+	</div>
+</header>
+<MobileMenu />
+
+<style>
+	.hd {
+		position: fixed;
+		top: 0;
+		left: 0;
+		right: 0;
+		z-index: 50;
+		transition:
+			background 0.3s,
+			box-shadow 0.3s;
+	}
+
+	.hd.solid {
+		background: rgba(251, 248, 243, 0.94);
+		backdrop-filter: blur(10px);
+		-webkit-backdrop-filter: blur(10px);
+		box-shadow: 0 4px 18px rgba(62, 26, 94, 0.08);
+	}
+
+	.bar {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
+		height: 68px;
+	}
+
+	.logo {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		text-decoration: none;
+		color: var(--ink);
+	}
+
+	.logo small {
+		display: block;
+		font-size: 11px;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: #6e5c80;
+		font-weight: 800;
+		line-height: 1.1;
+	}
+
+	.logo b {
+		font-family: 'Playfair Display', serif;
+		font-size: 18px;
+		color: var(--h);
+		line-height: 1.1;
+	}
+
+	.links {
+		display: none;
+		position: relative;
+		align-items: center;
+		gap: 28px;
+		font-weight: 700;
+		font-size: 15px;
+	}
+
+	.links a {
+		color: var(--mut);
+		text-decoration: none;
+		padding: 8px 0;
+	}
+
+	.links a.on {
+		color: var(--h);
+	}
+
+	.links a.portal-btn {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		min-height: 44px;
+		padding: 0 18px;
+		border-radius: 999px;
+		border: 2px solid var(--p);
+		color: var(--p);
+	}
+
+	.indicator {
+		position: absolute;
+		bottom: 2px;
+		height: 2px;
+		background: var(--g);
+		transition:
+			left 0.35s ease,
+			width 0.35s ease;
+	}
+
+	.burger {
+		width: 44px;
+		height: 44px;
+		border-radius: 12px;
+		border: 1px solid var(--line);
+		background: #fff;
+		display: grid;
+		place-items: center;
+		cursor: pointer;
+		position: relative;
+	}
+
+	.burger span {
+		position: absolute;
+		width: 20px;
+		height: 2px;
+		background: var(--h);
+		border-radius: 2px;
+		transition:
+			transform 0.3s,
+			opacity 0.3s;
+	}
+
+	.burger span:nth-child(1) {
+		transform: translateY(-6px);
+	}
+
+	.burger span:nth-child(3) {
+		transform: translateY(6px);
+	}
+
+	/* Con el menú abierto el header queda encima para que la X siga disponible */
+	:global(body.open) .hd {
+		z-index: 70;
+		background: transparent;
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+		box-shadow: none;
+	}
+
+	:global(body.open) .logo {
+		visibility: hidden;
+	}
+
+	:global(body.open) .burger {
+		background: transparent;
+		border-color: rgba(255, 255, 255, 0.3);
+	}
+
+	:global(body.open) .burger span {
+		background: #fff;
+	}
+
+	:global(body.open) .burger span:nth-child(1) {
+		transform: rotate(45deg);
+	}
+
+	:global(body.open) .burger span:nth-child(2) {
+		opacity: 0;
+	}
+
+	:global(body.open) .burger span:nth-child(3) {
+		transform: rotate(-45deg);
+	}
+
+	@media (min-width: 900px) {
+		.links {
+			display: flex;
+		}
+
+		.burger {
+			display: none;
+		}
+	}
+</style>
+
+<script>
+	const header = document.querySelector<HTMLElement>('.hd')!;
+	const links = [...header.querySelectorAll<HTMLAnchorElement>('a.spy')];
+	const indicator = header.querySelector<HTMLElement>('.indicator')!;
+
+	const moveIndicator = () => {
+		const active = links.find((link) => link.classList.contains('on'));
+		if (!active?.offsetWidth) return;
+		indicator.style.left = `${active.offsetLeft}px`;
+		indicator.style.width = `${active.offsetWidth}px`;
+	};
+
+	const activate = (sectionId: string) => {
+		links.forEach((link) => link.classList.toggle('on', link.hash === `#${sectionId}`));
+		moveIndicator();
+	};
+
+	// Scroll-spy: activa la sección que cruza el centro de la pantalla
+	const spy = new IntersectionObserver(
+		(entries) => entries.filter((entry) => entry.isIntersecting).forEach((entry) => activate(entry.target.id)),
+		{ rootMargin: '-45% 0px -50% 0px' },
+	);
+
+	links.forEach((link) => {
+		const section = document.querySelector(link.hash);
+		if (section) spy.observe(section);
+	});
+
+	const updateSolid = () => header.classList.toggle('solid', window.scrollY > 10);
+
+	window.addEventListener('scroll', updateSolid, { passive: true });
+	window.addEventListener('resize', moveIndicator);
+	document.fonts.ready.then(moveIndicator);
+	updateSolid();
+</script>

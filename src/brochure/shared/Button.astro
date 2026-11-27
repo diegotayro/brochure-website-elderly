@@ -1,0 +1,80 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { externalLinkAttrs } from './links';
+
+interface Props extends HTMLAttributes<'a'> {
+	variant?: 'primary' | 'outline' | 'gold';
+	shine?: boolean;
+	external?: boolean;
+}
+
+const { variant = 'primary', shine = false, external = false, class: className, ...attrs } = Astro.props;
+---
+
+<a class:list={['btn', variant, { shine }, className]} {...external && externalLinkAttrs} {...attrs}>
+	<slot />
+</a>
+
+<style>
+	.btn {
+		position: relative;
+		overflow: hidden;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 10px;
+		min-height: 52px;
+		padding: 0 24px;
+		border-radius: 14px;
+		font-weight: 800;
+		font-size: 17px;
+		text-decoration: none;
+		border: 2px solid transparent;
+		transition:
+			transform 0.2s,
+			box-shadow 0.2s;
+	}
+
+	.btn:hover {
+		transform: translateY(-2px);
+		box-shadow: 0 10px 22px rgba(62, 26, 94, 0.18);
+	}
+
+	.primary {
+		background: var(--p);
+		color: #fff;
+	}
+
+	.outline {
+		background: #fff;
+		color: var(--p);
+		border-color: var(--g);
+	}
+
+	.gold {
+		background: var(--g);
+		color: var(--pd);
+	}
+
+	.shine::after {
+		content: '';
+		position: absolute;
+		top: 0;
+		left: -60%;
+		width: 40%;
+		height: 100%;
+		background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+		transform: skewX(-20deg);
+		animation: shine 4.5s ease-in-out infinite;
+	}
+
+	@keyframes shine {
+		0%,
+		70% {
+			left: -60%;
+		}
+		100% {
+			left: 130%;
+		}
+	}
+</style>

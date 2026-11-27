@@ -1,0 +1,83 @@
+---
+import SectionHeading from '../../shared/SectionHeading.astro';
+import { siteConfig } from '../../site.config';
+
+const { about } = siteConfig;
+---
+
+<section class="w band two" id="nosotros">
+	<div class="clip">
+		<div class="quote">
+			<svg viewBox="0 0 120 80" width="120" aria-hidden="true">
+				<path d="M20 60c0-18 14-30 30-30s30 12 30 30" fill="none" stroke="#E0BD6B" stroke-width="4" stroke-linecap="round"></path>
+				<circle cx="50" cy="20" r="10" fill="#E0BD6B"></circle>
+				<path d="M70 62c0-12 9-20 20-20s20 8 20 20" fill="none" stroke="#CDB8E3" stroke-width="4" stroke-linecap="round"></path>
+				<circle cx="90" cy="32" r="8" fill="#CDB8E3"></circle>
+			</svg>
+			<q>{about.quote}</q>
+			<small>{about.quoteAuthor}</small>
+		</div>
+	</div>
+	<div class="copy rv rv-r" style="--d:.15s">
+		<SectionHeading eyebrow={about.eyebrow} title={about.title} intro={about.body} />
+		<ul>
+			{about.checklist.map((item) => <li>{item}</li>)}
+		</ul>
+	</div>
+</section>
+
+<style>
+	.quote {
+		border-radius: 22px;
+		background: var(--pd);
+		padding: 28px;
+		color: #fff;
+		display: flex;
+		flex-direction: column;
+		gap: 14px;
+	}
+
+	.quote q {
+		font-family: 'Playfair Display', serif;
+		font-size: 22px;
+		line-height: 1.35;
+		quotes: '“' '”';
+	}
+
+	.quote small {
+		color: #d9cbe6;
+		font-size: 14px;
+	}
+
+	.copy {
+		--intro-gap: 14px;
+	}
+
+	ul {
+		list-style: none;
+		margin: 6px 0 0;
+		padding: 0;
+		display: grid;
+		gap: 8px;
+		font-weight: 700;
+	}
+
+	li {
+		display: flex;
+		gap: 10px;
+		align-items: center;
+	}
+
+	li::before {
+		content: '✓';
+		flex: none;
+		width: 24px;
+		height: 24px;
+		border-radius: 50%;
+		background: var(--l2);
+		color: var(--p);
+		display: grid;
+		place-items: center;
+		font-size: 13px;
+	}
+</style>

@@ -1,0 +1,31 @@
+---
+import type { ServiceIconName } from '../../site.config';
+
+interface Props {
+	name: ServiceIconName;
+}
+
+const { name } = Astro.props;
+
+const shapes: Record<ServiceIconName, string> = {
+	nursing: '<path pathLength="1" d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/><path pathLength="1" d="M12 9v5M9.5 11.5h5"/>',
+	doctor: '<path pathLength="1" d="M6 3v6a4 4 0 0 0 8 0V3"/><path pathLength="1" d="M10 13v3a4 4 0 0 0 8 0v-2"/><circle pathLength="1" cx="18" cy="12" r="2"/>',
+	therapy: '<circle pathLength="1" cx="13" cy="4" r="2"/><path pathLength="1" d="M13 7l-2 6 3 3v5M11 13l-4 2M15 10l3 2"/>',
+	nutrition: '<circle pathLength="1" cx="12" cy="13" r="7"/><path pathLength="1" d="M12 3v3M8 13h8"/>',
+	cognitive: '<path pathLength="1" d="M9 18V6l10-2v12"/><circle pathLength="1" cx="7" cy="18" r="2"/><circle pathLength="1" cx="17" cy="16" r="2"/>',
+	rooms: '<path pathLength="1" d="M3 18V8M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle pathLength="1" cx="7" cy="11" r="2"/>',
+};
+---
+
+<svg
+	class="draw"
+	width="40"
+	height="40"
+	viewBox="0 0 24 24"
+	fill="none"
+	stroke="#5B2A86"
+	stroke-width="1.8"
+	stroke-linecap="round"
+	aria-hidden="true"
+	set:html={shapes[name]}
+/>

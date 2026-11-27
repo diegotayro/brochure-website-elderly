@@ -1,0 +1,44 @@
+---
+import PostCard from './PostCard.astro';
+---
+
+<div class="greeting">
+	<span class="kicker">Tu familia</span>
+	<b class="title">Hola, Carmen</b>
+	<span class="muted">Así va el día de hoy</span>
+</div>
+
+<span class="label divider">Hoy · viernes 27 nov</span>
+<PostCard
+	title="¡Caminó sin su andador!"
+	meta="10:30 a. m. · Cuidadora Ana"
+	badge="Logro"
+	text="Un gran paso, estaba feliz de contarlo."
+	likes={3}
+	comments={1}
+/>
+<PostCard title="Taller de música" meta="11:30 a. m. · Terapeuta Luis" badge="Actividad" likes={5} comments={2} />
+
+<span class="label divider">Ayer · jueves 26 nov</span>
+<PostCard title="Visita de sus nietos" meta="4:15 p. m. · Cuidadora Ana" badge="Momento" likes={8} comments={3} />
+
+<style>
+	.greeting {
+		display: grid;
+		gap: 1px;
+	}
+
+	/* Línea fina después de la fecha, como separador de días */
+	.divider {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+	}
+
+	.divider::after {
+		content: '';
+		flex: 1;
+		height: 1px;
+		background: var(--line);
+	}
+</style>

@@ -1,0 +1,35 @@
+---
+interface Props {
+	label: string;
+}
+
+const { label } = Astro.props;
+---
+
+<svg class="kb" viewBox="0 0 400 300" role="img" aria-label={label}>
+	  <rect width="400" height="300" fill="#E9DFF3"/><circle cx="322" cy="66" r="32" fill="#E0BD6B"/>
+	  <path d="M0 214q100-34 200-8t200-6v100H0z" fill="#D6C6E6"/>
+	  <rect x="62" y="112" width="276" height="12" rx="3" fill="#5B2A86"/><rect x="70" y="122" width="260" height="120" fill="#fff"/>
+	  <path d="M158 113V86q42-34 84 0v27z" fill="#fff" stroke="#5B2A86" stroke-width="5" stroke-linejoin="round"/><circle cx="200" cy="92" r="7" fill="#C9A14A"/>
+	  <g fill="#CDB8E3" stroke="#5B2A86" stroke-width="3"><rect x="90" y="140" width="26" height="32" rx="3"/><rect x="132" y="140" width="26" height="32" rx="3"/><rect x="242" y="140" width="26" height="32" rx="3"/><rect x="284" y="140" width="26" height="32" rx="3"/><rect x="90" y="192" width="26" height="32" rx="3"/><rect x="132" y="192" width="26" height="32" rx="3"/><rect x="242" y="192" width="26" height="32" rx="3"/><rect x="284" y="192" width="26" height="32" rx="3"/></g>
+	  <path d="M182 242v-50q18-22 36 0v50z" fill="#5B2A86"/><rect y="240" width="400" height="60" fill="#8DAA77"/><path d="M182 242l-16 58h68l-16-58z" fill="#EDE3D2"/>
+	  <g fill="#6E8F5E"><circle cx="78" cy="242" r="16"/><circle cx="104" cy="246" r="13"/><circle cx="140" cy="244" r="15"/><circle cx="262" cy="244" r="15"/><circle cx="296" cy="246" r="13"/><circle cx="322" cy="242" r="16"/></g>
+	  <g fill="#7B3FB0"><circle cx="74" cy="236" r="3.5"/><circle cx="108" cy="240" r="3.5"/><circle cx="144" cy="236" r="3.5"/><circle cx="258" cy="238" r="3.5"/><circle cx="300" cy="240" r="3.5"/><circle cx="326" cy="236" r="3.5"/></g>
+	  <g fill="#fff"><circle cx="86" cy="240" r="3"/><circle cx="134" cy="242" r="3"/><circle cx="270" cy="240" r="3"/><circle cx="314" cy="238" r="3"/></g>
+</svg>
+
+<style>
+	.kb {
+		display: block;
+		width: 100%;
+		height: auto;
+		transform-origin: 50% 60%;
+		animation: kb 16s ease-in-out infinite alternate;
+	}
+
+	@keyframes kb {
+		to {
+			transform: scale(1.07);
+		}
+	}
+</style>

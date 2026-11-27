@@ -1,0 +1,286 @@
+- generic [active] [ref=f23e1]:
+  - banner [ref=f23e2]:
+    - generic [ref=f23e3]:
+      - link "Centro Residencial Geriátrico Señor De Los Milagros" [ref=f23e4] [cursor=pointer]:
+        - /url: "#inicio"
+        - generic [ref=f23e9]:
+          - generic [ref=f23e10]: Centro Residencial Geriátrico
+          - text: Señor De Los Milagros
+      - navigation "Principal" [ref=f23e11]:
+        - link "Inicio" [ref=f23e12] [cursor=pointer]:
+          - /url: "#inicio"
+        - link "Nosotros" [ref=f23e13] [cursor=pointer]:
+          - /url: "#nosotros"
+        - link "Servicios" [ref=f23e14] [cursor=pointer]:
+          - /url: "#servicios"
+        - link "Vida diaria" [ref=f23e15] [cursor=pointer]:
+          - /url: "#vida"
+        - link "Contacto" [ref=f23e16] [cursor=pointer]:
+          - /url: "#contacto"
+        - link "Portal de familias" [ref=f23e17] [cursor=pointer]:
+          - /url: https://elderly-daycare.vercel.app/
+  - main [ref=f23e22]:
+    - generic [ref=f23e24]:
+      - generic [ref=f23e25]:
+        - generic [ref=f23e26]: Residencia para el adulto mayor · Surco
+        - heading "Un hogar donde cada día se vive con cuidado y fe" [level=1] [ref=f23e27]
+        - paragraph [ref=f23e28]: Enfermería las 24 horas, habitaciones cómodas y un equipo que acompaña a tu familiar como en casa.
+        - generic [ref=f23e29]:
+          - link "Agendar una visita" [ref=f23e30] [cursor=pointer]:
+            - /url: https://wa.me/51993383057
+          - link "Conocer la residencia" [ref=f23e31] [cursor=pointer]:
+            - /url: "#nosotros"
+      - img "Ilustración de la fachada de la residencia con su jardín" [ref=f23e33]
+    - generic [ref=f23e72]:
+      - generic [ref=f23e73]:
+        - generic [ref=f23e74]:
+          - generic [ref=f23e75]: "7"
+          - generic [ref=f23e76]: años cuidando adultos mayores
+        - generic [ref=f23e77]:
+          - generic [ref=f23e78]: "16"
+          - generic [ref=f23e79]: residentes en casa
+        - generic [ref=f23e80]:
+          - generic [ref=f23e81]: 24/7
+          - generic [ref=f23e82]: enfermería en turnos
+        - generic [ref=f23e83]:
+          - generic [ref=f23e84]: "2"
+          - generic [ref=f23e85]: comidas al día
+      - paragraph [ref=f23e86]: Cifras de ejemplo para la demo.
+    - generic [ref=f23e87]:
+      - generic [ref=f23e89]:
+        - generic [ref=f23e95]: Cuidamos a cada residente como cuidaríamos a nuestros propios padres.
+        - generic [ref=f23e96]: Lema del equipo
+      - generic [ref=f23e97]:
+        - generic [ref=f23e98]: Nosotros
+        - heading "Más que una residencia, una familia" [level=2] [ref=f23e99]
+        - paragraph [ref=f23e100]: Desde 2008 acompañamos a adultos mayores que necesitan cuidado permanente. Enfermeras, técnicas y cuidadoras trabajan por turnos para que nunca estén solos, en una casa amplia con jardín, capilla y áreas comunes pensadas para su seguridad.
+        - list [ref=f23e101]:
+          - listitem [ref=f23e102]: ✓ Enfermería las 24 horas
+          - listitem [ref=f23e103]: ✓ Médico geriatra con visita semanal
+          - listitem [ref=f23e104]: ✓ Capilla, misa dominical y rosario diario
+    - generic [ref=f23e106]:
+      - generic [ref=f23e107]: Servicios
+      - heading "Todo el cuidado que necesita, bajo un mismo techo" [level=2] [ref=f23e108]
+      - region "Servicios" [ref=f23e109]:
+        - article [ref=f23e110]:
+          - heading "Enfermería 24 horas" [level=3] [ref=f23e114]
+          - paragraph [ref=f23e115]: Control de signos vitales, medicación a la hora exacta y curaciones.
+        - article [ref=f23e116]:
+          - heading "Médico geriatra" [level=3] [ref=f23e121]
+          - paragraph [ref=f23e122]: Evaluación al ingreso y visitas semanales a cada residente.
+        - article [ref=f23e123]:
+          - heading "Terapia física" [level=3] [ref=f23e127]
+          - paragraph [ref=f23e128]: Ejercicios diarios para mantener la movilidad y prevenir caídas.
+        - article [ref=f23e129]:
+          - heading "Nutrición" [level=3] [ref=f23e133]
+          - paragraph [ref=f23e134]: Cinco comidas al día, con las dietas que indica su médico.
+        - article [ref=f23e135]:
+          - heading "Estimulación cognitiva" [level=3] [ref=f23e140]
+          - paragraph [ref=f23e141]: Talleres de memoria, música, lectura y manualidades.
+        - article [ref=f23e142]:
+          - heading "Habitaciones cómodas" [level=3] [ref=f23e146]
+          - paragraph [ref=f23e147]: Individuales y dobles, con baño adaptado y timbre de llamada.
+    - generic [ref=f23e148]:
+      - generic [ref=f23e149]: Vida diaria
+      - heading "Un día en la residencia" [level=2] [ref=f23e150]
+      - paragraph [ref=f23e151]: Rutinas tranquilas, horarios claros y vigilancia también de noche.
+      - generic [ref=f23e152]:
+        - generic [ref=f23e153]:
+          - time [ref=f23e154]: 7:00 a. m.
+          - heading "Despertar e higiene" [level=3] [ref=f23e155]
+          - paragraph [ref=f23e156]: Aseo personal con ayuda de las cuidadoras.
+        - generic [ref=f23e157]:
+          - time [ref=f23e158]: 8:00 a. m.
+          - heading "Desayuno y medicación" [level=3] [ref=f23e159]
+          - paragraph [ref=f23e160]: Control de presión y medicinas de la mañana.
+        - generic [ref=f23e161]:
+          - time [ref=f23e162]: 10:00 a. m.
+          - heading "Terapia física" [level=3] [ref=f23e163]
+          - paragraph [ref=f23e164]: Ejercicios suaves en grupo o individuales.
+        - generic [ref=f23e165]:
+          - time [ref=f23e166]: 11:30 a. m.
+          - heading "Taller del día" [level=3] [ref=f23e167]
+          - paragraph [ref=f23e168]: Memoria, música, manualidades o lectura.
+        - generic [ref=f23e169]:
+          - time [ref=f23e170]: 1:00 p. m.
+          - heading "Almuerzo" [level=3] [ref=f23e171]
+          - paragraph [ref=f23e172]: Menú balanceado según la dieta de cada uno.
+        - generic [ref=f23e173]:
+          - time [ref=f23e174]: 2:00 p. m.
+          - heading "Descanso" [level=3] [ref=f23e175]
+          - paragraph [ref=f23e176]: Siesta en su habitación o lectura en el jardín.
+        - generic [ref=f23e177]:
+          - time [ref=f23e178]: 4:00 p. m.
+          - heading "Visitas y lonche" [level=3] [ref=f23e179]
+          - paragraph [ref=f23e180]: Horario de visitas familiares.
+        - generic [ref=f23e181]:
+          - time [ref=f23e182]: 6:00 p. m.
+          - heading "Rosario" [level=3] [ref=f23e183]
+          - paragraph [ref=f23e184]: En la capilla, para quien desee participar.
+        - generic [ref=f23e185]:
+          - time [ref=f23e186]: 7:00 p. m.
+          - heading "Cena" [level=3] [ref=f23e187]
+          - paragraph [ref=f23e188]: Cena ligera y medicación de la noche.
+        - generic [ref=f23e189]:
+          - time [ref=f23e190]: 9:00 p. m.
+          - heading "Descanso nocturno" [level=3] [ref=f23e191]
+          - paragraph [ref=f23e192]: Rondas de enfermería durante toda la noche.
+    - generic [ref=f23e194]:
+      - generic [ref=f23e195]:
+        - generic [ref=f23e196]: Portal de familias
+        - heading "Tu familiar, cerca aunque no estés" [level=2] [ref=f23e197]
+        - paragraph [ref=f23e198]: Con ElderlyDayCare ves desde tu celular cómo está y qué hizo cada día.
+        - list [ref=f23e199]:
+          - listitem [ref=f23e200]: ✦ Reporte diario de salud y medicación
+          - listitem [ref=f23e201]: ✦ Fotos de las actividades
+          - listitem [ref=f23e202]: ✦ Reserva de visitas
+          - listitem [ref=f23e203]: ✦ Pagos y recibos
+        - link "Ingresar al portal" [ref=f23e204] [cursor=pointer]:
+          - /url: https://elderly-daycare.vercel.app/
+      - img "Vista previa de la app ElderlyDayCare" [ref=f23e205]:
+        - generic [ref=f23e206]:
+          - generic [ref=f23e207]:
+            - generic [ref=f23e208]: ElderlyDayCare
+            - strong [ref=f23e209]: Hoy · Sra. Rosa
+            - generic [ref=f23e210]:
+              - generic [ref=f23e211]: Signos vitales
+              - text: Presión 120/80 · Normal
+            - generic [ref=f23e212]:
+              - generic [ref=f23e213]: Medicación
+              - text: 8:00 a. m. ✓ · 2:00 p. m. ✓
+            - generic [ref=f23e214]:
+              - generic [ref=f23e215]: Actividad
+              - text: Taller de música
+            - generic [ref=f23e216]:
+              - generic [ref=f23e217]: Tu próxima visita
+              - text: Sábado · 4:00 p. m.
+          - generic [ref=f23e218]:
+            - generic [ref=f23e219]: ElderlyDayCare
+            - strong [ref=f23e220]: Fotos de hoy
+            - generic [ref=f23e222]:
+              - generic [ref=f23e223]: Taller de música
+              - text: 11:30 a. m. · 6 fotos
+          - generic [ref=f23e225]:
+            - generic [ref=f23e226]: ElderlyDayCare
+            - strong [ref=f23e227]: Pagos
+            - generic [ref=f23e228]:
+              - generic [ref=f23e229]: Noviembre
+              - text: S/ 3,200 · Pagado ✓
+            - generic [ref=f23e230]:
+              - generic [ref=f23e231]: Diciembre
+              - text: Vence el 5 de dic.
+            - generic [ref=f23e232]:
+              - generic [ref=f23e233]: Recibo
+              - text: Descargar PDF
+    - generic [ref=f23e238]:
+      - generic [ref=f23e239]:
+        - generic [ref=f23e240]: Testimonios
+        - heading "Lo que dicen las familias" [level=2] [ref=f23e241]
+      - generic [ref=f23e242]:
+        - button "Testimonio anterior" [ref=f23e243] [cursor=pointer]: ←
+        - list "Lo que dicen las familias" [ref=f23e244]:
+          - listitem [ref=f23e245]:
+            - text: “
+            - figure "Carmen R. Hija de residente" [ref=f23e246]:
+              - blockquote [ref=f23e247]: Mi mamá está acompañada día y noche. Saber cómo amaneció nos da mucha tranquilidad.
+              - generic [ref=f23e248]:
+                - generic [aria-hidden] [ref=f23e249]: CR
+                - generic [ref=f23e250]:
+                  - generic [ref=f23e251]: Carmen R.
+                  - generic [ref=f23e252]: Hija de residente
+          - listitem [ref=f23e253]:
+            - text: “
+            - figure "Jorge M. Hijo de residente" [ref=f23e254]:
+              - blockquote [ref=f23e255]: El equipo trata a mi papá con paciencia y cariño. Volvió a participar en los talleres.
+              - generic [ref=f23e256]:
+                - generic [aria-hidden] [ref=f23e257]: JM
+                - generic [ref=f23e258]:
+                  - generic [ref=f23e259]: Jorge M.
+                  - generic [ref=f23e260]: Hijo de residente
+          - listitem [ref=f23e261]:
+            - text: “
+            - figure "Lucía P. Nieta de residente" [ref=f23e262]:
+              - blockquote [ref=f23e263]: Las visitas se coordinan fácil y siempre nos avisan de cualquier cambio en su salud.
+              - generic [ref=f23e264]:
+                - generic [aria-hidden] [ref=f23e265]: LP
+                - generic [ref=f23e266]:
+                  - generic [ref=f23e267]: Lucía P.
+                  - generic [ref=f23e268]: Nieta de residente
+        - button "Testimonio siguiente" [ref=f23e269] [cursor=pointer]: →
+        - generic [ref=f23e270]:
+          - button "Ver testimonio 1" [ref=f23e271] [cursor=pointer]
+          - button "Ver testimonio 2" [ref=f23e272] [cursor=pointer]
+          - button "Ver testimonio 3" [ref=f23e273] [cursor=pointer]
+      - paragraph [ref=f23e274]: Testimonios de ejemplo para la demo.
+    - generic [ref=f23e276]:
+      - generic [ref=f23e277]:
+        - heading "Preguntas frecuentes" [level=2] [ref=f23e278]
+        - paragraph [ref=f23e279]: Lo que más nos preguntan las familias antes de la primera visita.
+      - generic [ref=f23e280]:
+        - generic [ref=f23e281]:
+          - generic [ref=f23e282]:
+            - heading [level=3] [ref=f23e283]:
+              - button "¿Cuál es el horario de visitas?" [expanded] [ref=f23e284] [cursor=pointer]
+            - region "¿Cuál es el horario de visitas?" [ref=f23e286]:
+              - paragraph [ref=f23e288]: Todos los días de 10:00 a. m. a 12:00 p. m. y de 4:00 a 6:30 p. m. Puedes reservar tu visita desde el portal de familias.
+          - heading [level=3] [ref=f23e290]:
+            - button "¿Cuánto cuesta la residencia?" [ref=f23e291] [cursor=pointer]
+          - heading [level=3] [ref=f23e294]:
+            - button "¿Qué se necesita para el ingreso?" [ref=f23e295] [cursor=pointer]
+          - heading [level=3] [ref=f23e298]:
+            - button "¿Puede salir de paseo con la familia?" [ref=f23e299] [cursor=pointer]
+          - heading [level=3] [ref=f23e302]:
+            - button "¿Qué pasa ante una emergencia?" [ref=f23e303] [cursor=pointer]
+          - heading [level=3] [ref=f23e306]:
+            - button "¿Qué debe traer al ingresar?" [ref=f23e307] [cursor=pointer]
+        - paragraph [ref=f23e309]: Precios y horarios de ejemplo.
+    - generic [ref=f23e311]:
+      - heading "Ven a conocer la residencia" [level=2] [ref=f23e312]
+      - paragraph [ref=f23e313]: Agenda una visita guiada y conversa con nuestro equipo sin compromiso.
+      - link "Escribir por WhatsApp" [ref=f23e314] [cursor=pointer]:
+        - /url: https://wa.me/51993383057
+    - generic [ref=f23e315]:
+      - generic [ref=f23e316]:
+        - heading "Encuéntranos" [level=2] [ref=f23e317]
+        - paragraph [ref=f23e318]:
+          - text: "Dirección: Av. Los Próceres 1250, Santiago de Surco, LimaWhatsApp y teléfono:"
+          - link "+51 993 383 057" [ref=f23e319] [cursor=pointer]:
+            - /url: tel:+51993383057
+          - text: "Correo: informes@senordelosmilagros.peInformes: lunes a domingo, 8:00 a. m. a 7:00 p. m.Residencia: atención las 24 horas"
+        - paragraph [ref=f23e320]: Datos de contacto de ejemplo.
+      - generic [ref=f23e321]:
+        - iframe [ref=f23e323]
+        - link "Cómo llegar" [ref=f23e324] [cursor=pointer]:
+          - /url: https://www.google.com/maps/dir/?api=1&destination=Av.%20Los%20Pr%C3%B3ceres%201250%2C%20Santiago%20de%20Surco%2C%20Lima
+  - contentinfo [ref=f23e325]:
+    - generic [ref=f23e326]:
+      - generic [ref=f23e327]:
+        - text: Centro Residencial Geriátrico
+        - generic [ref=f23e328]: Señor De Los Milagros
+        - paragraph [ref=f23e329]: Cuidado permanente para el adulto mayor en Santiago de Surco.
+      - generic [ref=f23e330]:
+        - heading "Navegación" [level=3] [ref=f23e331]
+        - navigation "Navegación" [ref=f23e332]:
+          - link "Nosotros" [ref=f23e333] [cursor=pointer]:
+            - /url: "#nosotros"
+          - link "Servicios" [ref=f23e334] [cursor=pointer]:
+            - /url: "#servicios"
+          - link "Vida diaria" [ref=f23e335] [cursor=pointer]:
+            - /url: "#vida"
+          - link "Contacto" [ref=f23e336] [cursor=pointer]:
+            - /url: "#contacto"
+      - generic [ref=f23e337]:
+        - heading "Familias" [level=3] [ref=f23e338]
+        - navigation "Familias" [ref=f23e339]:
+          - link "Portal de familias" [ref=f23e340] [cursor=pointer]:
+            - /url: https://elderly-daycare.vercel.app/
+          - link "Política de privacidad" [ref=f23e341] [cursor=pointer]:
+            - /url: "#inicio"
+          - link "Libro de reclamaciones" [ref=f23e342] [cursor=pointer]:
+            - /url: "#inicio"
+    - generic [ref=f23e343]: © 2026 Centro Residencial Geriátrico Señor De Los Milagros · Sitio y sistema por ElderlyDayCare
+  - generic [ref=f23e346]:
+    - button "Menu" [ref=f23e347]
+    - button "Inspect" [ref=f23e353]
+    - button "Audit" [ref=f23e357]
+    - button "Settings" [ref=f23e362]

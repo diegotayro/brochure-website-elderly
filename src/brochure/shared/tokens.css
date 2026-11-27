@@ -1,0 +1,183 @@
+:root {
+	color-scheme: light;
+	--p: #5b2a86;
+	--pd: #2e1446;
+	--h: #3e1a5e;
+	--g: #c9a14a;
+	--gl: #e0bd6b;
+	--gt: #8a6a1f;
+	--l: #f4eef9;
+	--l2: #efe7f6;
+	--c: #fbf8f3;
+	--ink: #2b1d3a;
+	--mut: #4a3c5c;
+	--line: #e2d6ee;
+}
+
+* {
+	box-sizing: border-box;
+	min-width: 0;
+}
+
+html {
+	scroll-behavior: smooth;
+	scroll-padding-top: 76px;
+}
+
+body {
+	margin: 0;
+	background: var(--c);
+	color: var(--ink);
+	font: 16px/1.6 'Nunito Sans', system-ui, sans-serif;
+	overflow-x: clip;
+}
+
+a {
+	color: var(--p);
+}
+
+h1,
+h2,
+h3,
+p {
+	margin: 0;
+}
+
+h1,
+h2 {
+	font-family: 'Playfair Display', Georgia, serif;
+	color: var(--h);
+	line-height: 1.15;
+	text-wrap: balance;
+}
+
+h1 {
+	font-size: clamp(34px, 6vw, 52px);
+}
+
+h2 {
+	font-size: clamp(28px, 4vw, 38px);
+}
+
+h3 {
+	font-size: 18px;
+}
+
+:focus-visible {
+	outline: 3px solid var(--g);
+	outline-offset: 3px;
+}
+
+.w {
+	max-width: 1180px;
+	margin: 0 auto;
+	padding-inline: 20px;
+}
+
+.band {
+	padding-block: clamp(48px, 7vw, 88px);
+}
+
+.two {
+	display: grid;
+	gap: 28px;
+	align-items: center;
+}
+
+.eb {
+	display: block;
+	font-size: 12px;
+	font-weight: 800;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--gt);
+	margin-bottom: 8px;
+}
+
+/* Visible solo para lectores de pantalla */
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.note {
+	font-size: 13px;
+	color: #6e5c80;
+	margin-top: 10px;
+}
+
+/* Reveal al hacer scroll: fade-up; las entradas laterales solo en escritorio */
+.js .rv {
+	opacity: 0;
+	transform: translateY(26px);
+	transition:
+		opacity 0.7s ease,
+		transform 0.7s ease;
+	transition-delay: var(--d, 0s);
+}
+
+.js .rv.in {
+	opacity: 1;
+	transform: none;
+}
+
+/* Cortina: se recorta el hijo para que el observer siga detectando al contenedor */
+.js .clip > * {
+	clip-path: inset(0 100% 0 0);
+	transition: clip-path 0.7s ease;
+}
+
+.js .clip.in > * {
+	clip-path: inset(0);
+}
+
+.draw * {
+	stroke-dasharray: 1;
+	stroke-dashoffset: 1;
+	transition: stroke-dashoffset 1.3s ease 0.25s;
+}
+
+.draw.in * {
+	stroke-dashoffset: 0;
+}
+
+@media (min-width: 900px) {
+	.two {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 64px;
+	}
+
+	.js .rv-r:not(.in) {
+		transform: translateX(50px);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation: none !important;
+		transition: none !important;
+	}
+
+	html {
+		scroll-behavior: auto;
+	}
+
+	.js .rv {
+		opacity: 1 !important;
+		transform: none !important;
+	}
+
+	.js .clip > * {
+		clip-path: none !important;
+	}
+
+	.draw * {
+		stroke-dashoffset: 0 !important;
+	}
+}

@@ -1,0 +1,137 @@
+---
+interface Props {
+	title: string;
+	meta: string;
+	badge: string;
+	text?: string;
+	likes: number;
+	comments: number;
+	detailed?: boolean;
+}
+
+const { title, meta, badge, text, likes, comments, detailed = false } = Astro.props;
+const HEART_PATH = 'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z';
+const COMMENT_PATH = 'M7.9 20A9 9 0 1 0 4 16.1L2 22Z';
+---
+
+<article class="post">
+	<header>
+		<span class="avatar">R</span>
+		<span class="head">
+			<b>{title}</b>
+			<span>{meta}</span>
+		</span>
+		<span class="badge">{badge}</span>
+	</header>
+	{text && <p>{text}</p>}
+	{detailed ? (
+		<div class="actions">
+			<span class="action liked">
+				<svg viewBox="0 0 24 24" aria-hidden="true"><path d={HEART_PATH} /></svg>
+				Me encanta
+			</span>
+			<span class="action">
+				<svg viewBox="0 0 24 24" aria-hidden="true"><path d={COMMENT_PATH} /></svg>
+				Comentar
+			</span>
+		</div>
+	) : (
+		<footer>
+			<span>
+				<svg viewBox="0 0 24 24" aria-hidden="true"><path d={HEART_PATH} /></svg>
+				{likes}
+			</span>
+			<span>
+				<svg viewBox="0 0 24 24" aria-hidden="true"><path d={COMMENT_PATH} /></svg>
+				{comments}
+			</span>
+		</footer>
+	)}
+</article>
+
+<style>
+	.post {
+		background: #fff;
+		border: 1px solid var(--line);
+		border-radius: 14px;
+		padding: 10px;
+		display: grid;
+		gap: 8px;
+	}
+
+	header {
+		display: flex;
+		align-items: center;
+		gap: 7px;
+	}
+
+	.head {
+		flex: 1;
+		display: grid;
+		line-height: 1.2;
+	}
+
+	.head b {
+		font-size: 11px;
+	}
+
+	.head span {
+		font-size: 8.5px;
+		color: #7a6a8c;
+	}
+
+	p {
+		font-size: 10.5px;
+		line-height: 1.4;
+	}
+
+	footer {
+		display: flex;
+		gap: 12px;
+		padding-top: 6px;
+		border-top: 1px solid var(--line);
+		font-size: 10px;
+		color: var(--mut);
+	}
+
+	footer span,
+	.action {
+		display: flex;
+		align-items: center;
+		gap: 4px;
+	}
+
+	svg {
+		width: 12px;
+		height: 12px;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 2;
+		stroke-linejoin: round;
+	}
+
+	.actions {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 6px;
+	}
+
+	.action {
+		justify-content: center;
+		padding: 7px 4px;
+		border: 1px solid var(--line);
+		border-radius: 10px;
+		font-size: 10px;
+		font-weight: 700;
+	}
+
+	.action.liked {
+		background: var(--p);
+		border-color: var(--p);
+		color: #fff;
+	}
+
+	.action.liked svg {
+		fill: currentColor;
+	}
+</style>

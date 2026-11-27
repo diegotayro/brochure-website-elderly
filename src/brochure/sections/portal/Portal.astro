@@ -1,0 +1,135 @@
+---
+import Button from '../../shared/Button.astro';
+import SectionHeading from '../../shared/SectionHeading.astro';
+import { siteConfig } from '../../site.config';
+import PhoneMockup from './PhoneMockup.astro';
+
+const { portal, portalUrl } = siteConfig;
+const BENEFITS_DELAY_S = 0.25;
+const BENEFITS_STAGGER_S = 0.12;
+---
+
+<section class="portal band" id="portal">
+	<div class="w two">
+		<div class="copy rv">
+			<SectionHeading eyebrow={portal.eyebrow} title={portal.title} intro={portal.text} />
+			<ul>
+				{portal.benefits.map((benefit, index) => (
+					<li class="rv" style={`--d:${BENEFITS_DELAY_S + index * BENEFITS_STAGGER_S}s`}>
+						<button type="button" data-screen={index} aria-pressed={index === 0 ? 'true' : 'false'}>
+							{benefit}
+						</button>
+					</li>
+				))}
+			</ul>
+			<Button class="portal-cta" href={portalUrl} variant="gold" external>{portal.cta}</Button>
+		</div>
+		<PhoneMockup />
+	</div>
+</section>
+
+<style>
+	.portal {
+		background: var(--pd);
+		color: #fff;
+	}
+
+	.copy {
+		--intro-gap: 14px;
+		--intro-color: #e2d6ee;
+	}
+
+	.copy :global(h2) {
+		color: #fff;
+	}
+
+	.copy :global(.eb) {
+		color: var(--gl);
+	}
+
+	ul {
+		list-style: none;
+		margin: 14px 0 0;
+		padding: 0;
+		display: grid;
+		gap: 2px;
+	}
+
+	button {
+		width: 100%;
+		min-height: 44px;
+		padding: 8px 12px;
+		border: 0;
+		border-radius: 10px;
+		background: none;
+		text-align: left;
+		font: inherit;
+		color: #d9cbe6;
+		cursor: pointer;
+		transition:
+			background-color 0.3s,
+			color 0.3s,
+			box-shadow 0.3s;
+	}
+
+	button::before {
+		content: '✦ ';
+		color: var(--gl);
+	}
+
+	button:hover {
+		color: #fff;
+	}
+
+	/* El beneficio activo usa la barra dorada, igual que la pregunta abierta de la FAQ */
+	button[aria-pressed='true'] {
+		background: rgba(255, 255, 255, 0.08);
+		box-shadow: inset 3px 0 0 var(--g);
+		color: #fff;
+		font-weight: 700;
+	}
+
+	.copy :global(.portal-cta) {
+		margin-top: 22px;
+	}
+</style>
+
+<script>
+	import { prefersReducedMotion } from '../../shared/motion';
+	import { observeVisibility } from '../../shared/visibility';
+
+	const ROTATION_MS = 4000;
+	const RESUME_AFTER_MS = 10000;
+
+	const section = document.querySelector<HTMLElement>('#portal')!;
+	const tabs = [...section.querySelectorAll<HTMLButtonElement>('[data-screen]')];
+	const panes = [...section.querySelectorAll('.pane')];
+	const dots = [...section.querySelectorAll('.dots i')];
+	const isVisible = observeVisibility(section.querySelector('.phone')!);
+	let current = 0;
+	let lastInteraction = -RESUME_AFTER_MS;
+
+	const show = (index: number) => {
+		current = index;
+		panes.forEach((pane, position) => pane.classList.toggle('on', position === index));
+		dots.forEach((dot, position) => dot.classList.toggle('on', position === index));
+		tabs.forEach((tab, position) => tab.setAttribute('aria-pressed', String(position === index)));
+	};
+
+	const select = (index: number) => {
+		lastInteraction = performance.now();
+		show(index);
+	};
+
+	tabs.forEach((tab, index) => {
+		tab.addEventListener('click', () => select(index));
+		tab.addEventListener('pointerenter', (event) => event.pointerType === 'mouse' && select(index));
+	});
+
+	// El autoplay se detiene un rato después de que la persona elige una pantalla
+	const shouldRotate = () => isVisible() && performance.now() - lastInteraction > RESUME_AFTER_MS;
+
+	if (!prefersReducedMotion()) {
+		setInterval(() => shouldRotate() && show((current + 1) % panes.length), ROTATION_MS);
+	}
+</script>

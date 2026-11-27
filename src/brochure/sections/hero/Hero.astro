@@ -1,0 +1,80 @@
+---
+import Button from '../../shared/Button.astro';
+import { whatsappUrl } from '../../shared/links';
+import { siteConfig } from '../../site.config';
+import HeroIllustration from './HeroIllustration.astro';
+
+const { hero, contact, ui } = siteConfig;
+---
+
+<section class="hero" id="inicio">
+	<div class="w layout">
+		<div class="copy">
+			<span class="eb rv" style="--d:.1s">{hero.eyebrow}</span>
+			<h1 class="rv" style="--d:.25s">{hero.title}</h1>
+			<p class="rv" style="--d:.4s">{hero.subtitle}</p>
+			<div class="ctas rv" style="--d:.55s">
+				<Button href={whatsappUrl(contact.whatsapp)}>{hero.primaryCta}</Button>
+				<Button href="#nosotros" variant="outline">{hero.secondaryCta}</Button>
+			</div>
+		</div>
+		<div class="art rv" style="--d:.35s">
+			<HeroIllustration label={ui.heroArt} />
+		</div>
+	</div>
+</section>
+
+<style>
+	.hero {
+		background: var(--l);
+		padding-top: 68px;
+	}
+
+	.layout {
+		display: grid;
+		gap: 28px;
+		padding-block: 32px 48px;
+	}
+
+	.copy {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+	}
+
+	.copy .eb {
+		margin-bottom: 8px;
+	}
+
+	.copy p {
+		font-size: 17px;
+		color: var(--mut);
+		max-width: 520px;
+	}
+
+	.ctas {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		margin-top: 6px;
+	}
+
+	.art {
+		border-radius: 24px;
+		overflow: hidden;
+		box-shadow: 0 20px 40px rgba(62, 26, 94, 0.15);
+	}
+
+	@media (min-width: 900px) {
+		.layout {
+			grid-template-columns: 1.05fr 1fr;
+			align-items: center;
+			gap: 56px;
+			padding-block: 56px 72px;
+		}
+
+		.ctas {
+			flex-direction: row;
+		}
+	}
+</style>
